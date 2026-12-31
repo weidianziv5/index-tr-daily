@@ -1,0 +1,32 @@
+{
+ "updated_utc": "2026-12-31 03:16:37",
+ "indices": {
+  "spx_tr": {
+   "ok": false,
+   "error": "<urlopen error Tunnel connection failed: 502 Bad Gateway>",
+   "kept_old": false
+  },
+  "ndx_tr": {
+   "ok": true,
+   "source": "FRED NASDAQXNDX (备用源)",
+   "rows": 6999,
+   "start": "1999-03-04",
+   "end": "2026-12-29",
+   "added": 6999,
+   "note": "FT失败已切FRED: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+  },
+  "spg1200hc_tr": {
+   "ok": false,
+   "error": "<urlopen error Tunnel connection failed: 502 Bad Gateway>",
+   "kept_old": false
+  },
+  "csi_divlv100_tr": {
+   "ok": true,
+   "source": "中证指数官网 H20955",
+   "rows": 5103,
+   "start": "2004-01-01",
+   "end": "2026-12-30",
+   "added": 5103
+  }
+ }
+}
