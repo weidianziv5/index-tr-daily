@@ -92,6 +92,9 @@ def fetch_csi(code):
             rows.append((f'{dt[:4]}-{dt[4:6]}-{dt[6:]}', float(c)))
     if not rows:
         raise RuntimeError('中证返回空数据')
+    # 剔除基期占位行：开头连续等值段（如2004-01-01与2004-12-31同为基值1000，非真实交易日）
+    while len(rows) >= 2 and rows[0][1] == rows[1][1]:
+        rows.pop(0)
     return rows
 
 
@@ -148,12 +151,18 @@ def main():
             old = load_old(os.path.join(DATA, key + '.csv'))
             status['indices'][key] = {'ok': False, 'error': str(e)[:200], 'kept_old': bool(old)}
 
-    try:
-        rows = fetch_csi('H20955')
-        status['indices']['csi_divlv100_tr'] = save_guarded('csi_divlv100_tr', rows, '中证指数官网 H20955')
-    except Exception as e:
-        old = load_old(os.path.join(DATA, 'csi_divlv100_tr.csv'))
-        status['indices']['csi_divlv100_tr'] = {'ok': False, 'error': str(e)[:200], 'kept_old': bool(old)}
+    # 中证系指数：官网免费接口，全历史一次拉取，护栏合并
+    CSI_INDICES = {
+        'csi_divlv100_tr': ('H20955', '中证红利低波动100全收益'),
+        'csi_div_tr': ('H00922', '中证红利全收益'),
+    }
+    for key, (code, name) in CSI_INDICES.items():
+        try:
+            rows = fetch_csi(code)
+            status['indices'][key] = save_guarded(key, rows, '中证指数官网 ' + code + ' ' + name)
+        except Exception as e:
+            old = load_old(os.path.join(DATA, key + '.csv'))
+            status['indices'][key] = {'ok': False, 'error': str(e)[:200], 'kept_old': bool(old)}
 
     with open(os.path.join(DATA, 'status.json'), 'w', encoding='utf-8') as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
