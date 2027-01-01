@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01 06:21:35",
+ "updated_utc": "2027-01-01 23:57:34",
  "indices": {
   "spx_tr": {
    "ok": true,
@@ -7,7 +7,7 @@
    "rows": 9824,
    "start": "1988-01-04",
    "end": "2026-12-31",
-   "added": 1
+   "added": 0
   },
   "ndx_tr": {
    "ok": true,
@@ -23,12 +23,15 @@
    "rows": 7531,
    "start": "1998-01-02",
    "end": "2026-12-31",
-   "added": 1
+   "added": 0
   },
   "csi_divlv100_tr": {
-   "ok": false,
-   "error": "The read operation timed out",
-   "kept_old": true
+   "ok": true,
+   "source": "中证指数官网 H20955 中证红利低波动100全收益",
+   "rows": 5103,
+   "start": "2005-12-30",
+   "end": "2026-12-31",
+   "added": 0
   },
   "csi_div_tr": {
    "ok": true,
